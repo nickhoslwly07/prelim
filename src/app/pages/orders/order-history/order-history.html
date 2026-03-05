@@ -1,0 +1,47 @@
+<section class="panel">
+  <header class="panel-header">
+    <div>
+      <h2>Order History</h2>
+      <p>Review all finalized orders and their color combinations.</p>
+    </div>
+    <div class="summary">
+      <span class="label">Grand total</span>
+      <span class="value">₱{{ grandTotal | number : '1.0-2' }}</span>
+    </div>
+  </header>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Qty</th>
+          <th>Unit</th>
+          <th>Line Total</th>
+          <th>Colors</th>
+          <th>Ordered At</th>
+          <th style="width: 90px;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of history">
+          <td>{{ item.productName }}</td>
+          <td>{{ item.quantity }}</td>
+          <td>₱{{ item.unitPrice | number : '1.0-2' }}</td>
+          <td>₱{{ (item.quantity * item.unitPrice) | number : '1.0-2' }}</td>
+          <td>
+            <span class="badge primary">{{ item.primaryColor }}</span>
+            <span class="badge secondary">{{ item.secondaryColor }}</span>
+          </td>
+          <td>{{ item.orderedAt | date : 'short' }}</td>
+          <td>
+            <button type="button" class="link danger" (click)="remove(item)">Delete</button>
+          </td>
+        </tr>
+        <tr *ngIf="!history.length">
+          <td colspan="7" class="empty">No orders in history yet.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

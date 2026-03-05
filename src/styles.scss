@@ -1,0 +1,16 @@
+/* Global reset for full-bleed dark layout */
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: #020617;
+}
+
+app-root {
+  display: block;
+  min-height: 100vh;
+}

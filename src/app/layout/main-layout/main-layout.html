@@ -1,0 +1,47 @@
+<div class="shell">
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand-mark">
+        <span class="dot dot-gunmetal"></span>
+        <span class="dot dot-crimson"></span>
+        <span class="dot dot-matte"></span>
+        <span class="dot dot-electric"></span>
+      </div>
+      <div class="topbar-text">
+        <h1>CarParts Control</h1>
+        <p>Gunmetal &middot; Crimson &middot; Matte Black &middot; Electric Blue</p>
+      </div>
+    </div>
+
+    <div class="topbar-right" *ngIf="user() as u">
+      <span class="user-pill">
+        <span class="avatar">{{ u.fullName[0] }}</span>
+        <span class="name">{{ u.fullName }}</span>
+      </span>
+      <button type="button" (click)="logout()">Logout</button>
+    </div>
+  </header>
+
+  <div class="body">
+    <aside class="sidebar">
+      <nav>
+        <a routerLink="/products" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+          <span class="icon">🧩</span>
+          <span>Products List</span>
+        </a>
+        <a routerLink="/my-order" routerLinkActive="active">
+          <span class="icon">🛒</span>
+          <span>My Order</span>
+        </a>
+        <a routerLink="/order-history" routerLinkActive="active">
+          <span class="icon">📜</span>
+          <span>Order History</span>
+        </a>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

@@ -1,0 +1,142 @@
+<section class="panel">
+  <header class="panel-header">
+    <div>
+      <h2>My Order</h2>
+      <p>Prepare the current order before moving it into history.</p>
+    </div>
+    <div class="summary">
+      <span class="label">Total</span>
+      <span class="value">₱{{ total | number : '1.0-2' }}</span>
+      <button type="button" (click)="checkout()" [disabled]="!items.length">
+        Move to history
+      </button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Qty</th>
+            <th>Unit Price</th>
+            <th>Line Total</th>
+            <th>Colors</th>
+            <th style="width: 120px;">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of items">
+            <td>{{ item.productName }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>₱{{ item.unitPrice | number : '1.0-2' }}</td>
+            <td>₱{{ (item.quantity * item.unitPrice) | number : '1.0-2' }}</td>
+            <td>
+              <span class="badge primary">{{ item.primaryColor }}</span>
+              <span class="badge secondary">{{ item.secondaryColor }}</span>
+            </td>
+            <td>
+              <button type="button" class="link" (click)="edit(item)">Edit</button>
+              <button type="button" class="link danger" (click)="remove(item)">Delete</button>
+            </td>
+          </tr>
+          <tr *ngIf="!items.length">
+            <td colspan="6" class="empty">No items in the current order.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <aside class="form-card">
+      <h3>{{ editing ? 'Edit order item' : 'Add order item' }}</h3>
+      <form (ngSubmit)="save()" #orderForm="ngForm">
+        <div class="field">
+          <label for="productName">Product</label>
+          <input
+            id="productName"
+            name="productName"
+            [(ngModel)]="form.productName"
+            required
+          />
+          <div class="mini-recommendations" *ngIf="products.length">
+            <div class="mini-header">
+              <span>Quick pick from your products</span>
+              <input
+                type="text"
+                placeholder="Search name, brand, or category..."
+                [(ngModel)]="productFilter"
+                name="productFilter"
+              />
+            </div>
+            <div class="chips">
+              <button
+                type="button"
+                class="chip"
+                *ngFor="let p of filteredProducts"
+                (click)="useProduct(p)"
+              >
+                {{ p.name }}
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="field-inline">
+          <div class="field">
+            <label for="quantity">Quantity</label>
+            <input
+              id="quantity"
+              name="quantity"
+              type="number"
+              min="1"
+              step="1"
+              [(ngModel)]="form.quantity"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="unitPrice">Unit Price</label>
+            <input
+              id="unitPrice"
+              name="unitPrice"
+              type="number"
+              min="0"
+              step="0.01"
+              [(ngModel)]="form.unitPrice"
+              required
+            />
+          </div>
+        </div>
+        <div class="field-inline">
+          <div class="field">
+            <label for="primaryColor">Primary Color</label>
+            <input
+              id="primaryColor"
+              name="primaryColor"
+              [(ngModel)]="form.primaryColor"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="secondaryColor">Secondary Color</label>
+            <input
+              id="secondaryColor"
+              name="secondaryColor"
+              [(ngModel)]="form.secondaryColor"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" [disabled]="orderForm.invalid">
+            {{ editing ? 'Update item' : 'Add item' }}
+          </button>
+          <button type="button" class="secondary" (click)="resetForm()" *ngIf="editing">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </aside>
+  </div>
+</section>

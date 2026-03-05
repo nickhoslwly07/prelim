@@ -1,0 +1,122 @@
+<section class="panel">
+  <header class="panel-header">
+    <div>
+      <h2>Products</h2>
+      <p>Manage your car parts catalog and highlight bold color combinations.</p>
+    </div>
+  </header>
+
+  <div class="layout">
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Brand</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Colors</th>
+            <th style="width: 120px;">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td colspan="7" class="empty" style="text-align: left; font-size: 12px; opacity: 0.7;">
+              Debug: loaded {{ products.length }} products.
+            </td>
+          </tr>
+          <tr *ngFor="let p of products">
+            <td>{{ p.name }}</td>
+            <td>{{ p.category }}</td>
+            <td>{{ p.brand }}</td>
+            <td>₱{{ p.price | number : '1.0-2' }}</td>
+            <td>{{ p.stock }}</td>
+            <td>
+              <div class="colors">
+                <span class="badge primary">{{ p.primaryColor }}</span>
+                <span class="badge secondary">{{ p.secondaryColor }}</span>
+              </div>
+            </td>
+            <td>
+              <button type="button" class="link" (click)="edit(p)">Edit</button>
+              <button type="button" class="link danger" (click)="remove(p)">Delete</button>
+            </td>
+          </tr>
+          <tr *ngIf="!products.length">
+            <td colspan="7" class="empty">No products yet. Add your first car part.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <aside class="form-card">
+      <h3>{{ editing ? 'Edit product' : 'Add product' }}</h3>
+      <form (ngSubmit)="save()" #productForm="ngForm">
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" [(ngModel)]="form.name" required />
+        </div>
+        <div class="field">
+          <label for="category">Category</label>
+          <input id="category" name="category" [(ngModel)]="form.category" required />
+        </div>
+        <div class="field">
+          <label for="brand">Brand</label>
+          <input id="brand" name="brand" [(ngModel)]="form.brand" required />
+        </div>
+        <div class="field-inline">
+          <div class="field">
+            <label for="price">Price</label>
+            <input
+              id="price"
+              name="price"
+              type="number"
+              min="0"
+              step="0.01"
+              [(ngModel)]="form.price"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="stock">Stock</label>
+            <input
+              id="stock"
+              name="stock"
+              type="number"
+              min="0"
+              step="1"
+              [(ngModel)]="form.stock"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="field-inline">
+          <div class="field">
+            <label for="primaryColor">Primary Color</label>
+            <input id="primaryColor" name="primaryColor" [(ngModel)]="form.primaryColor" required />
+          </div>
+          <div class="field">
+            <label for="secondaryColor">Secondary Color</label>
+            <input
+              id="secondaryColor"
+              name="secondaryColor"
+              [(ngModel)]="form.secondaryColor"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" [disabled]="productForm.invalid">
+            {{ editing ? 'Update product' : 'Create product' }}
+          </button>
+          <button type="button" class="secondary" (click)="resetForm()" *ngIf="editing">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </aside>
+  </div>
+</section>

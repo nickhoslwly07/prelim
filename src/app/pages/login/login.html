@@ -1,0 +1,51 @@
+<div class="login-shell">
+  <div class="login-card">
+    <div class="brand">
+      <div class="logo-circle">
+        <span>CP</span>
+      </div>
+      <div class="brand-text">
+        <h1>CarParts Control</h1>
+        <p>Manage products, orders, and history in one place.</p>
+      </div>
+    </div>
+
+    <form (ngSubmit)="submit()" #loginForm="ngForm">
+      <div class="field">
+        <label for="username">Username</label>
+        <input
+          id="username"
+          name="username"
+          type="text"
+          [(ngModel)]="username"
+          required
+          autocomplete="username"
+        />
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          [(ngModel)]="password"
+          required
+          autocomplete="current-password"
+        />
+      </div>
+
+      <button type="submit" [disabled]="loading || loginForm.invalid">
+        <span *ngIf="!loading">Sign in</span>
+        <span *ngIf="loading">Signing in...</span>
+      </button>
+
+      <p class="error" *ngIf="error">{{ error }}</p>
+    </form>
+  </div>
+
+  <div class="login-hero">
+    <h2><span class="accent">Premium car parts.</span></h2>
+    <p class="login-hero-subtitle">Track your gunmetal, crimson, matte black, and electric blue builds effortlessly.</p>
+  </div>
+</div>

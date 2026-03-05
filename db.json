@@ -1,0 +1,82 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "nickho",
+      "password": "nickho123",
+      "fullName": "Nickho"
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "name": "Brake Pads Set",
+      "category": "Brakes",
+      "brand": "TorquePro",
+      "price": 120,
+      "stock": 55,
+      "primaryColor": "Gunmetal",
+      "secondaryColor": "Crimson"
+    },
+    {
+      "id": 2,
+      "name": "Alloy Wheel 18\"",
+      "category": "Wheels",
+      "brand": "RoadKing",
+      "price": 350,
+      "stock": 8,
+      "primaryColor": "Matte Black",
+      "secondaryColor": "Electric Blue"
+    },
+    {
+      "id": 3,
+      "name": "Sport Exhaust Tip",
+      "category": "Exhaust",
+      "brand": "ThunderLine",
+      "price": 220,
+      "stock": 20,
+      "primaryColor": "Chrome",
+      "secondaryColor": "Red"
+    },
+    {
+      "name": "JOLS GWAPO",
+      "category": "JOLS",
+      "brand": "JOLSHAHA",
+      "price": 700,
+      "stock": 1000,
+      "primaryColor": "BLUE",
+      "secondaryColor": "RED",
+      "id": 4
+    }
+  ],
+  "orders": [],
+  "orderHistory": [
+    {
+      "productName": "Brake Pads Set",
+      "quantity": 10,
+      "unitPrice": 120,
+      "primaryColor": "Gunmetal",
+      "secondaryColor": "Crimson",
+      "orderedAt": "2026-03-05T13:31:02.443Z",
+      "id": 1
+    },
+    {
+      "productName": "Brake Pads Set",
+      "quantity": 10,
+      "unitPrice": 120,
+      "primaryColor": "Gunmetal",
+      "secondaryColor": "Crimson",
+      "orderedAt": "2026-03-05T13:34:24.767Z",
+      "id": 2
+    },
+    {
+      "productName": "Brake Pads Set",
+      "quantity": 5,
+      "unitPrice": 120,
+      "primaryColor": "Gunmetal",
+      "secondaryColor": "Crimson",
+      "orderedAt": "2026-03-05T13:40:19.661Z",
+      "id": 3
+    }
+  ]
+}
